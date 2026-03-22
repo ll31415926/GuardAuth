@@ -1,0 +1,41 @@
+/* GuardAuth Content Script Styles */
+
+/* 2FA对话框动画 */
+@keyframes guardauth-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes guardauth-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#guardauth-2fa-dialog {
+  animation: guardauth-fade-in 0.2s ease;
+}
+
+#guardauth-2fa-dialog > div > div {
+  animation: guardauth-slide-up 0.3s ease;
+}
+
+/* 确保输入框样式不被覆盖 */
+#guardauth-totp-input {
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace !important;
+}
+
+/* 禁用状态 */
+#guardauth-verify-btn:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}

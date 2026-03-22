@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuardAuth 设置</title>
+  <link rel="stylesheet" href="styles/options.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h1>GuardAuth</h1>
+        <p class="version">v1.0.0</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#setup" class="nav-item active" data-section="setup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+          初始化设置
+        </a>
+        <a href="#sites" class="nav-item" data-section="sites">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          站点管理
+        </a>
+        <a href="#audit" class="nav-item" data-section="audit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          审计日志
+        </a>
+        <a href="#about" class="nav-item" data-section="about">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          关于
+        </a>
+      </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <!-- 初始化设置 -->
+      <section id="setup-section" class="section active">
+        <div class="section-header">
+          <h2>初始化设置</h2>
+          <p class="section-desc">首次使用需要设置主密码并绑定 Google Authenticator</p>
+        </div>
+
+        <div id="setup-wizard" class="setup-wizard">
+          <!-- 步骤1: 设置主密码 -->
+          <div id="step-1" class="step active">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>设置主密码</h3>
+              <p class="step-desc">主密码用于加密所有存储的密钥，请务必牢记</p>
+
+              <div class="form-group">
+                <label>主密码</label>
+                <input type="password" id="setup-password" placeholder="至少8位字符">
+                <span class="form-hint">建议使用包含大小写字母、数字和特殊符号的强密码</span>
+              </div>
+
+              <div class="form-group">
+                <label>确认主密码</label>
+                <input type="password" id="setup-password-confirm" placeholder="再次输入主密码">
+              </div>
+
+              <div id="step-1-error" class="step-error"></div>
+
+              <button id="step-1-next" class="btn-primary">下一步</button>
+            </div>
+          </div>
+
+          <!-- 步骤2: 绑定Google Authenticator -->
+          <div id="step-2" class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>绑定 Google Authenticator</h3>
+              <p class="step-desc">请按以下步骤完成绑定</p>
+
+              <div class="setup-steps">
+                <div class="setup-step-item">
+                  <div class="step-badge">1</div>
+                  <span>下载并打开 Google Authenticator 应用</span>
+                </div>
+                <div class="setup-step-item">
+                  <div class="step-badge">2</div>
+                  <span>点击"添加"或"+"按钮，选择"扫描二维码"</span>
+                </div>
+                <div class="setup-step-item">
+                  <div class="step-badge">3</div>
+                  <span>扫描下方二维码</span>
+                </div>
+              </div>
+
+              <div class="qr-container">
+                <img id="setup-qr" src="" alt="QR Code" style="display: none;">
+                <div id="qr-loading" class="qr-loading">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1e90ff" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-dashoffset="32">
+                      <animate attributeName="stroke-dashoffset" values="32;0" dur="1s" repeatCount="indefinite" />
+                    </circle>
+                  </svg>
+                  <span>生成中...</span>
+                </div>
+              </div>
+
+              <div class="secret-box">
+                <label>无法扫描？手动输入此密钥</label>
+                <div class="secret-display">
+                  <code id="setup-secret"></code>
+                  <button id="copy-secret-btn" class="btn-icon" title="复制">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="verification-box">
+                <label>步骤4：输入 Google Authenticator 显示的6位验证码</label>
+                <input type="text" id="setup-verify-code" maxlength="6" placeholder="000000">
+                <span class="form-hint">此验证码用于验证您已成功绑定</span>
+              </div>
+
+              <div id="step-2-error" class="step-error"></div>
+
+              <div class="step-actions">
+                <button id="step-2-back" class="btn-secondary">上一步</button>
+                <button id="step-2-complete" class="btn-primary">完成初始化</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 步骤3: 完成 -->
+          <div id="step-3" class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <div class="success-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#52c41a" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <h3>初始化完成</h3>
+              <p class="step-desc">GuardAuth 已成功配置，现在可以开始使用</p>
+
+              <div class="info-cards">
+                <div class="info-card">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e90ff" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <span>点击插件图标查看当前验证码</span>
+                </div>
+                <div class="info-card">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e90ff" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                  <span>添加需要强制2FA保护的网站</span>
+                </div>
+              </div>
+
+              <button id="finish-setup" class="btn-primary">开始使用</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 已初始化提示 -->
+        <div id="already-initialized" class="already-initialized" style="display: none;">
+          <div class="success-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#52c41a" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <h3>GuardAuth 已初始化</h3>
+          <p>您已完成初始化设置，可以正常使用插件功能</p>
+          <div class="security-info">
+            <div class="info-item">
+              <span class="label">加密算法</span>
+              <span class="value">SM2/SM3/SM4 国密算法</span>
+            </div>
+            <div class="info-item">
+              <span class="label">密钥派生</span>
+              <span class="value">SM3-PBKDF2 (10万次迭代)</span>
+            </div>
+            <div class="info-item">
+              <span class="label">存储方式</span>
+              <span class="value">IndexedDB + SM4加密</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 站点管理 -->
+      <section id="sites-section" class="section">
+        <div class="section-header">
+          <h2>站点管理</h2>
+          <p class="section-desc">管理需要强制2FA保护的网站</p>
+          <button id="add-site-btn" class="btn-primary btn-small">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            添加站点
+          </button>
+        </div>
+
+        <div id="sites-list" class="sites-list">
+          <div class="empty-state">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <p>暂无受保护站点</p>
+            <span>点击右上角按钮添加需要保护的网站</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 审计日志 -->
+      <section id="audit-section" class="section">
+        <div class="section-header">
+          <h2>审计日志</h2>
+          <p class="section-desc">查看所有认证事件记录</p>
+          <button id="export-audit-btn" class="btn-secondary btn-small">导出日志</button>
+        </div>
+
+        <div class="audit-list" id="audit-list">
+          <div class="empty-state">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <p>暂无审计日志</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 关于 -->
+      <section id="about-section" class="section">
+        <div class="section-header">
+          <h2>关于 GuardAuth</h2>
+        </div>
+
+        <div class="about-content">
+          <div class="about-logo">
+            <div class="logo-large">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h1>GuardAuth</h1>
+            <p class="tagline">浏览器端强制2FA认证网关</p>
+          </div>
+
+          <div class="features">
+            <h3>核心功能</h3>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e90ff" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+                <span>强制2FA拦截</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e90ff" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </div>
+                <span>国密算法加密</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e90ff" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                </div>
+                <span>完整审计日志</span>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e90ff" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+                </div>
+                <span>防暴力破解</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-stack">
+            <h3>技术规格</h3>
+            <div class="tech-list">
+              <div class="tech-item">
+                <span class="tech-name">加密算法</span>
+                <span class="tech-value">SM2/SM3/SM4 (国密)</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-name">TOTP标准</span>
+                <span class="tech-value">RFC 6238</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-name">密钥派生</span>
+                <span class="tech-value">SM3-PBKDF2 (100,000次)</span>
+              </div>
+              <div class="tech-item">
+                <span class="tech-name">存储加密</span>
+                <span class="tech-value">SM4-CBC + SM3-HMAC</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="copyright">
+            <p>© 2026 GuardAuth. All rights reserved.</p>
+            <p class="license">符合等保2.0 / 密评要求</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 添加站点弹窗 -->
+  <div id="add-site-modal" class="modal" style="display: none;">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>添加受保护站点</h3>
+        <button class="close-btn" data-close-modal>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>站点域名</label>
+          <input type="text" id="modal-domain" placeholder="example.com">
+          <span class="form-hint">支持通配符，如 *.example.com</span>
+        </div>
+        <div class="form-group">
+          <label>账户提示（可选）</label>
+          <input type="text" id="modal-account" placeholder="user@example.com">
+        </div>
+        <div class="form-group">
+          <label>TOTP密钥</label>
+          <div class="input-with-btn">
+            <input type="text" id="modal-secret" placeholder="Base32编码的密钥">
+            <button id="modal-generate-secret" class="btn-secondary">生成</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>保护模式</label>
+          <select id="modal-mode">
+            <option value="BLOCK">强制阻断（必须2FA）</option>
+            <option value="WARN">警告提示（可选2FA）</option>
+          </select>
+        </div>
+        <div id="modal-qr-section" class="qr-section" style="display: none;">
+          <img id="modal-qr" src="" alt="QR Code">
+          <p>使用 Google Authenticator 扫描</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" data-close-modal>取消</button>
+        <button id="modal-confirm" class="btn-primary">添加</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+
+</html>
